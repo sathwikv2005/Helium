@@ -100,9 +100,12 @@ else()
     target_compile_options(profiler PRIVATE
         -pg
         -g
-        -O0
+        -O3
+        -march=native
+        -falign-functions=32
+        -falign-loops=32
+        -fno-tree-vectorize
     )
-
 
     target_link_options(release PRIVATE
         -flto
