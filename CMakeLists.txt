@@ -122,6 +122,15 @@ else()
     target_link_options(profiler PRIVATE
         -pg
     )
+
+    if(MINGW)
+        target_link_options(profiler PRIVATE
+            -no-pie
+            -Wl,--disable-dynamicbase
+            -Wl,--disable-high-entropy-va
+        )
+    endif()
+
 endif()
 
 target_compile_definitions(debug PRIVATE
